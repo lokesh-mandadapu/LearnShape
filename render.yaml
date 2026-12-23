@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: learnshape-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health/ready
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_POOL_SIZE
+        value: "3"
+      - key: DATABASE_MAX_OVERFLOW
+        value: "2"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        value: gemini-2.5-flash
+      - key: STORAGE_BACKEND
+        value: local
+      - key: STORAGE_LOCAL_DIR
+        value: /tmp/learnshape-uploads
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "15"
+      - key: GUEST_SESSION_EXPIRY_HOURS
+        value: "24"
+      - key: GUEST_DOCUMENT_EXPIRY_HOURS
+        value: "24"
+      - key: MAX_ACTIVE_UPLOADS_PER_GUEST
+        value: "2"
+      - key: GUEST_AI_REQUESTS_PER_HOUR
+        value: "10"
+      - key: GUEST_SESSIONS_PER_IP_PER_HOUR
+        value: "5"
+      - key: GUEST_CLEANUP_INTERVAL_MINUTES
+        value: "15"
+      - key: AI_MAX_RETRIES
+        value: "1"
+      - key: TESSERACT_CMD
+        value: /usr/bin/tesseract

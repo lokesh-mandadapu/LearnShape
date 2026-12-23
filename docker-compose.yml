@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: learnshape-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: learnshape
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: learnshape_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - learnshape_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d learnshape"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  learnshape_pgdata:
